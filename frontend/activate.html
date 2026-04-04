@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activate Account | MUT E-Voting</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      body {
+        background: linear-gradient(
+          135deg,
+          #0d4a2c 0%,
+          #1a6b3c 50%,
+          #ffc72c 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .activate-container {
+        max-width: 500px;
+        width: 100%;
+        margin: 2rem;
+      }
+
+      .activate-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        position: relative;
+      }
+
+      .step {
+        text-align: center;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+        background: #e7e5e4;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.5rem;
+        font-weight: 600;
+        color: #78716c;
+      }
+
+      .step.active .step-number {
+        background: #1a6b3c;
+        color: white;
+      }
+
+      .step.completed .step-number {
+        background: #10b981;
+        color: white;
+      }
+
+      .step-label {
+        font-size: 0.75rem;
+        color: #78716c;
+      }
+
+      .step.active .step-label {
+        color: #1a6b3c;
+        font-weight: 600;
+      }
+
+      .step.completed .step-label {
+        color: #10b981;
+      }
+
+      .step-indicator::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #e7e5e4;
+        z-index: 0;
+      }
+
+      .info-box {
+        background: #f5f5f4;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-box h4 {
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        color: #1a6b3c;
+      }
+
+      .info-box p {
+        margin: 0;
+        font-size: 0.875rem;
+      }
+
+      /* Password toggle styles */
+      .password-wrapper {
+        position: relative;
+      }
+      .password-wrapper .form-input {
+        padding-right: 45px;
+      }
+      .password-toggle {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: #78716c;
+        user-select: none;
+        transition: color 0.2s;
+      }
+      .password-toggle:hover {
+        color: #1a6b3c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="activate-container">
+      <div class="activate-card">
+        <div
+          class="login-logo"
+          style="text-align: center; margin-bottom: 1.5rem"
+        >
+          <h1 style="color: #1a6b3c; font-size: 1.5rem">Activate Account</h1>
+          <p style="color: #78716c">Set your password to start voting</p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="step active" id="step1Indicator">
+            <div class="step-number">1</div>
+            <div class="step-label">Verify</div>
+          </div>
+          <div class="step" id="step2Indicator">
+            <div class="step-number">2</div>
+            <div class="step-label">Set Password</div>
+          </div>
+          <div class="step" id="step3Indicator">
+            <div class="step-number">3</div>
+            <div class="step-label">Done</div>
+          </div>
+        </div>
+
+        <!-- Step 1: Check Admission Number -->
+        <div id="step1">
+          <form id="checkForm">
+            <div class="form-group">
+              <label class="form-label">Admission Number</label>
+              <input
+                type="text"
+                id="checkRegNumber"
+                class="form-input"
+                placeholder="MUT/01/2021/0001"
+                required
+              />
+              <div class="form-help">
+                Enter your official MUT admission number
+              </div>
+            </div>
+
+            <div
+              id="checkError"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Check Account
+            </button>
+          </form>
+
+          <div class="info-box" style="margin-top: 1.5rem">
+            <h4>What is this?</h4>
+            <p>
+              If you're a registered student at MUT, your admission number is
+              already in our system. Enter it above to activate your account and
+              set your password.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2: Set Password -->
+        <div id="step2" style="display: none">
+          <div class="info-box" id="accountInfo">
+            <h4>Account Found!</h4>
+            <p><strong>School:</strong> <span id="userSchool">-</span></p>
+            <p><strong>Department:</strong> <span id="userDept">-</span></p>
+          </div>
+
+          <form id="activateForm">
+            <input type="hidden" id="activateRegNumber" />
+
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="newPassword"
+                  class="form-input"
+                  placeholder="Create a strong password"
+                  required
+                  minlength="6"
+                />
+                <span class="password-toggle" id="toggleNewPassword">👁️</span>
+              </div>
+              <div class="form-help">Minimum 6 characters</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  class="form-input"
+                  placeholder="Re-enter your password"
+                  required
+                />
+                <span class="password-toggle" id="toggleConfirmPassword"
+                  >👁️</span
+                >
+              </div>
+            </div>
+
+            <div
+              id="activateError"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+
+            <div style="display: flex; gap: 1rem">
+              <button
+                type="button"
+                id="backBtn"
+                class="btn btn-secondary"
+                style="flex: 1"
+              >
+                Back
+              </button>
+              <button type="submit" class="btn btn-primary" style="flex: 1">
+                Activate Account
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3: Success -->
+        <div id="step3" style="display: none; text-align: center">
+          <div style="font-size: 4rem; margin-bottom: 1rem">✅</div>
+          <h3 style="color: #10b981">Account Activated!</h3>
+          <p>Your account has been activated successfully.</p>
+          <a
+            href="index.html"
+            class="btn btn-primary btn-block"
+            style="margin-top: 1.5rem"
+            >Proceed to Login</a
+          >
+        </div>
+
+        <div
+          style="
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e7e5e4;
+          "
+        >
+          <a href="index.html" style="color: #1a6b3c">← Back to Login</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+
+    <script>
+      // Password toggle functionality for both password fields
+      function setupPasswordToggle(toggleId, fieldId) {
+        const toggle = document.getElementById(toggleId);
+        const field = document.getElementById(fieldId);
+        if (toggle && field) {
+          toggle.addEventListener("click", function () {
+            const type =
+              field.getAttribute("type") === "password" ? "text" : "password";
+            field.setAttribute("type", type);
+            this.textContent = type === "password" ? "👁️" : "👁️‍🗨️";
+          });
+        }
+      }
+
+      // Setup both toggles when page loads
+      setupPasswordToggle("toggleNewPassword", "newPassword");
+      setupPasswordToggle("toggleConfirmPassword", "confirmPassword");
+
+      // Handle check form
+      document
+        .getElementById("checkForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const regNumber = document
+            .getElementById("checkRegNumber")
+            .value.trim()
+            .toUpperCase();
+          const errorDiv = document.getElementById("checkError");
+
+          errorDiv.style.display = "none";
+
+          if (!regNumber) {
+            errorDiv.textContent = "Please enter admission number";
+            errorDiv.style.display = "block";
+            return;
+          }
+
+          // Validate format
+          if (!/^MUT\/\d{2}\/\d{4}\/\d{4}$/.test(regNumber)) {
+            errorDiv.textContent =
+              "Invalid admission number format. Expected: MUT/01/2021/0001";
+            errorDiv.style.display = "block";
+            return;
+          }
+
+          Utils.showLoading("Checking account...");
+
+          try {
+            // Call activation check endpoint
+            const response = await fetch(
+              `${CONFIG.api.baseURL}/api/activation/check`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ reg_number: regNumber }),
+              },
+            );
+
+            const data = await response.json();
+            Utils.hideLoading();
+
+            if (data.alreadyActivated) {
+              errorDiv.textContent = "Account already activated. Please login.";
+              errorDiv.style.display = "block";
+              setTimeout(() => {
+                window.location.href = "index.html";
+              }, 2000);
+              return;
+            }
+
+            if (data.canActivate && data.user) {
+              // Update step indicators
+              document
+                .getElementById("step1Indicator")
+                .classList.remove("active");
+              document
+                .getElementById("step1Indicator")
+                .classList.add("completed");
+              document.getElementById("step2Indicator").classList.add("active");
+
+              // Show step 2
+              document.getElementById("step1").style.display = "none";
+              document.getElementById("step2").style.display = "block";
+              document.getElementById("step3").style.display = "none";
+
+              // Store reg number
+              document.getElementById("activateRegNumber").value = regNumber;
+
+              // Show user info
+              document.getElementById("userSchool").textContent =
+                data.user.school || "School of Computing";
+              document.getElementById("userDept").textContent =
+                data.user.department || "Information Technology";
+            } else {
+              errorDiv.textContent =
+                "Account not found. Please contact IT support.";
+              errorDiv.style.display = "block";
+            }
+          } catch (error) {
+            Utils.hideLoading();
+            console.error("Check error:", error);
+            errorDiv.textContent =
+              "Account not found. Please contact IT support.";
+            errorDiv.style.display = "block";
+          }
+        });
+
+      // Handle activate form
+      document
+        .getElementById("activateForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const regNumber = document.getElementById("activateRegNumber").value;
+          const password = document.getElementById("newPassword").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+          const errorDiv = document.getElementById("activateError");
+
+          errorDiv.style.display = "none";
+
+          if (password.length < 6) {
+            errorDiv.textContent = "Password must be at least 6 characters";
+            errorDiv.style.display = "block";
+            return;
+          }
+
+          if (password !== confirmPassword) {
+            errorDiv.textContent = "Passwords do not match";
+            errorDiv.style.display = "block";
+            return;
+          }
+
+          Utils.showLoading("Activating account...");
+
+          try {
+            const response = await fetch(
+              `${CONFIG.api.baseURL}/api/activation/activate`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  reg_number: regNumber,
+                  password: password,
+                  confirm_password: confirmPassword,
+                }),
+              },
+            );
+
+            const data = await response.json();
+            Utils.hideLoading();
+
+            if (data.success) {
+              // Update step indicators
+              document
+                .getElementById("step2Indicator")
+                .classList.remove("active");
+              document
+                .getElementById("step2Indicator")
+                .classList.add("completed");
+              document.getElementById("step3Indicator").classList.add("active");
+
+              // Show success
+              document.getElementById("step2").style.display = "none";
+              document.getElementById("step3").style.display = "block";
+            } else {
+              errorDiv.textContent = data.message || "Activation failed";
+              errorDiv.style.display = "block";
+            }
+          } catch (error) {
+            Utils.hideLoading();
+            errorDiv.textContent = "Network error. Please try again.";
+            errorDiv.style.display = "block";
+          }
+        });
+
+      // Back button
+      document.getElementById("backBtn").addEventListener("click", () => {
+        document.getElementById("step1Indicator").classList.add("active");
+        document.getElementById("step1Indicator").classList.remove("completed");
+        document.getElementById("step2Indicator").classList.remove("active");
+
+        document.getElementById("step1").style.display = "block";
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step3").style.display = "none";
+
+        document.getElementById("checkForm").reset();
+        document.getElementById("activateForm").reset();
+      });
+    </script>
+  </body>
+</html>

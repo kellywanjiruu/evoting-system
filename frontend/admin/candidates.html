@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Candidates | MUT E-Voting Admin</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header style="background: var(--mut-green-dark); padding: 1rem 0">
+      <div class="container">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h1 style="color: white; font-size: 1.25rem; margin: 0">
+            MUT E-Voting | Manage Candidates
+          </h1>
+          <div style="display: flex; gap: 1rem">
+            <a
+              href="index.html"
+              class="btn btn-outline"
+              style="border-color: rgba(255, 255, 255, 0.3); color: white"
+              >← Dashboard</a
+            >
+            <button
+              id="logoutBtn"
+              class="btn btn-outline"
+              style="border-color: rgba(255, 255, 255, 0.3); color: white"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container" style="padding-top: 2rem">
+      <div class="card" style="margin-bottom: 2rem">
+        <div class="card-header">
+          <h3 class="card-title">Add New Candidate</h3>
+        </div>
+        <div class="card-body">
+          <form id="addCandidateForm">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+              "
+            >
+              <div class="form-group">
+                <label class="form-label">Admission Number *</label>
+                <input
+                  type="text"
+                  id="candReg"
+                  class="form-input"
+                  placeholder="MUT/01/2021/0001"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Position *</label>
+                <select id="candPosition" class="form-select">
+                  <option value="1">President</option>
+                  <option value="2">Vice President</option>
+                  <option value="3">Secretary General</option>
+                  <option value="4">Treasurer</option>
+                  <option value="5">Academic Representative</option>
+                  <option value="6">Accommodation & Welfare</option>
+                  <option value="7">Sports & Entertainment</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">School</label>
+                <input
+                  type="text"
+                  id="candSchool"
+                  class="form-input"
+                  placeholder="School name"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Department</label>
+                <input
+                  type="text"
+                  id="candDept"
+                  class="form-input"
+                  placeholder="Department name"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Manifesto</label>
+              <textarea
+                id="candManifesto"
+                class="form-textarea"
+                rows="3"
+                placeholder="Candidate's manifesto..."
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Candidate</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Current Candidates</h3>
+        </div>
+        <div class="card-body" id="candidatesList">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+
+    <script>
+      if (!Auth.requireAuth()) window.location.href = "../index.html";
+
+      const user = Auth.getUser();
+      if (user.role !== "admin") window.location.href = "../dashboard.html";
+
+      Admin.loadCandidates();
+
+      document
+        .getElementById("addCandidateForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          await Admin.addCandidate();
+        });
+
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", () => Auth.logout());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voting System - Simplified Speech Script</title>
+    <style>
+        :root {
+            --primary: #1a6b3c;
+            --secondary: #ffc72c;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --text: #374151;
+            --speech: #e0f2fe;
+            --action: #fce7f3;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #ffffff;
+        }
+        h1, h2, h3 { color: var(--dark); }
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 1rem;
+        }
+        h2 {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            margin-top: 2.5rem;
+        }
+        .speech-bubble {
+            background-color: var(--speech);
+            border-left: 5px solid #0284c7;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.05rem;
+            color: #0c4a6e;
+            font-style: italic;
+        }
+        .action-box {
+            background-color: var(--action);
+            border-left: 5px solid #db2777;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-weight: bold;
+            color: #831843;
+        }
+        .cmd-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0.5rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th { background-color: var(--light); color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <h1>🎙️ Presentation Speech & Cheat Sheet</h1>
+    <p style="text-align: center;">Read the blue boxes almost word-for-word to sound incredibly confident and knowledgeable.</p>
+
+    <!-- CRITICAL STARTUP GUIDE -->
+    <h2>1. CRITICAL: How to turn your system on before presenting</h2>
+    <div class="action-box">
+        If you restarted your computer since yesterday, your local blockchain memory has been erased. Here is exactly what to do to get it perfectly aligned again before the lecturer walks in!
+    </div>
+    
+    <p><strong>Terminal 1: Start the empty blockchain</strong></p>
+    <div class="cmd-block">cd blockchain<br>npx hardhat node</div>
+    
+    <p><strong>Terminal 2: Run our automatic master setup!</strong></p>
+    <div class="cmd-block">cd backend<br>node seed-candidates.js<br>node prepare_demo.js<br>cd ../blockchain<br>npx hardhat run scripts/redeploy-and-setup.js --network localhost</div>
+    <p><em>(DO NOT run the old deploy-voting-system.js. Our new redeploy-and-setup script handles all 14 candidates natively!)</em></p>
+
+    <p><strong>Terminal 3: Start Backend API</strong></p>
+    <div class="cmd-block">cd backend<br>npm run dev</div>
+
+    <p><strong>Terminal 4: Start Frontend UI</strong></p>
+    <div class="cmd-block">cd frontend<br>npx http-server</div>
+
+    <!-- DEMO INFO -->
+    <h2>2. Your Live Demo "Cheat Sheet"</h2>
+    <table>
+        <tr>
+            <th>Action</th>
+            <th>Data to Type In</th>
+        </tr>
+        <tr>
+            <td><strong>Activate Account 1</strong></td>
+            <td>Admission: <strong>MUT/01/2021/0005</strong><br>New Password: <strong>voter123</strong></td>
+        </tr>
+        <tr>
+            <td><strong>Activate Account 2</strong></td>
+            <td>Admission: <strong>MUT/01/2021/0006</strong><br>New Password: <strong>voter123</strong></td>
+        </tr>
+        <tr>
+            <td><strong>Admin Dashboard:<br>Add a Candidate</strong></td>
+            <td>
+                Name: <strong>Peter Mutua Kioko</strong><br>
+                Reg Number: <strong>MUT/01/2021/0007</strong><br>
+                Post: <strong>President</strong><br>
+                School: <strong>School of Engineering</strong><br>
+                Department: <strong>Electrical Engineering</strong><br>
+                Party: <strong>UCA</strong><br>
+                Manifesto: <strong>"I will fight for better campus wifi and student representation!"</strong>
+            </td>
+        </tr>
+    </table>
+
+    <!-- THE SPEECH SCRIPT -->
+    <h2>3. The Presentation Script (What to say!)</h2>
+
+    <h3>👉 1. Introduction & Overview</h3>
+    <div class="speech-bubble">
+        "Good morning/afternoon. Today I am presenting my Hybrid Web3 E-Voting System. The goal of this project was to solve the primary problem with traditional voting systems: trust. Traditional databases can easily be tampered with by administrators. 
+        <br><br>
+        To solve this, I built a hybrid architecture. I used an off-chain PostgreSQL database just to manage basic student logins, but I used an on-chain Ethereum Blockchain to handle the actual casting of votes. This means even if a server gets hacked, the election results remain physically impossible to modify."
+    </div>
+
+    <h3>👉 2. Languages & Tools Used</h3>
+    <div class="speech-bubble">
+        "Let me break down how the pieces connect. <br>
+        • For my <strong>Frontend</strong>, I used Vanilla JavaScript, HTML, and CSS. This keeps the application extremely fast and lightweight without heavy frameworks. <br>
+        • For my <strong>Backend</strong>, I used Node.js. The backend primarily verifies if a student is officially registered in the university before issuing them a secure login token.<br>
+        • For the <strong>Database</strong>, I used PostgreSQL. I normalized the design heavily. For instance, instead of saving 'School of Engineering' over and over, I created dedicated tables for Schools and Departments to eliminate data repetition.<br>
+        • For the <strong>Blockchain</strong>, I wrote the Smart Contract using Solidity. I deployed it locally using a developer tool called Hardhat."
+    </div>
+
+    <h3>👉 3. Demonstrating Activating an Account</h3>
+    <div class="action-box">
+        ACTION: Go to the frontend. Click "Activate Account" and type MUT/01/2021/0005 and set the password to "voter123".
+    </div>
+    <div class="speech-bubble">
+        "First, a student must activate their account. The system holds the 'MUT student list' secure in the database—so strangers cannot register. As you can see, when I enter my admission number, the Node backend confirms I am a real student, and allows me to securely hash my new password."
+    </div>
+
+    <h3>👉 4. Demonstrating the Vote & MetaMask</h3>
+    <div class="action-box">
+        ACTION: Log in. Click "Vote" on a candidate. When the MetaMask popup shows up, Pause.
+    </div>
+    <div class="speech-bubble">
+        "Now I will cast a vote. Because the voting happens directly on the blockchain, I need a secure digital wallet. I am using MetaMask for this. For this demo, I imported three local test accounts generated strictly for development. This allows me to seamlessly test multiple voters without using real money.
+        <br><br>
+        When I click vote, MetaMask shows a 'Network Fee'. This is called Gas. The blockchain requires a tiny bit of computing power to record a transaction, so miners charge a fee. Since this is a test environment, the ETH you see here is just simulated test money."
+    </div>
+
+    <h3>👉 5. Explaining the Success Screen</h3>
+    <div class="action-box">
+        ACTION: Confirm the vote in MetaMask and show the success screen.
+    </div>
+    <div class="speech-bubble">
+        "My vote is now permanent. What you see here is the <strong>Transaction Hash</strong>—a mathematically unique fingerprint of my vote. It says the vote was recorded on a specific Block. A block is just a secure lockbox. Once a block is mined and added to the blockchain, it becomes absolutely unchangeable. No system admin, no hacker, not even myself could ever delete this vote. Also, the Smart Contract strictly maps my wallet address, preventing me from ever voting twice for this position."
+    </div>
+
+    <h3>👉 6. Admin Panel: Exporting Reports & Adding Candidates</h3>
+    <div class="action-box">
+        ACTION: Log into Admin panel (ADMIN001 / admin123). Go to Results. Click Export PDF and Export CSV.
+    </div>
+    <div class="speech-bubble">
+        "As an admin, I cannot alter votes, but I can monitor the election. Since auditors need precise data, I built custom JavaScript parsers that dynamically generate professional PDF reports and Comma-Separated CSV files for Excel, directly from the live algorithm."
+    </div>
+
+    <div class="action-box">
+        ACTION: Go to Candidates Page. Type in Peter Mutua Kioko's details and add him.
+    </div>
+    <div class="speech-bubble">
+        "Finally, adding a candidate. This was the most complex part of my engineering. When I click 'Add', the backend doesn't just save Peter to PostgreSQL. Behind the scenes, my Node.js backend uses its own secure private key to automatically write Peter directly onto the active Smart Contract. This dual-sync guarantees the website and the blockchain are always perfectly telling the identical truth."
+    </div>
+
+</body>
+</html>

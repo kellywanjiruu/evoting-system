@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Positions | MUT E-Voting</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      body {
+        background: linear-gradient(135deg, #f5f5f4 0%, #e7e5e4 100%);
+      }
+      .ballot-header-title {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #ffc72c;
+      }
+      .ballot-header-title h1 {
+        font-size: 1.75rem;
+        letter-spacing: -0.02em;
+        color: #1a6b3c;
+      }
+      .ballot-header-title p {
+        color: #78716c;
+        font-size: 0.875rem;
+      }
+      .instructions {
+        background: #fffbeb;
+        border-left: 4px solid #ffc72c;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #92400e;
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      style="
+        background: #1a6b3c;
+        padding: 1rem 0;
+        border-bottom: 4px solid #ffc72c;
+      "
+    >
+      <div class="container">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h1 style="color: white; font-size: 1.25rem; margin: 0">
+            MUT E-Voting System
+          </h1>
+          <a
+            href="dashboard.html"
+            class="btn btn-outline"
+            style="border-color: rgba(255, 255, 255, 0.3); color: white"
+            >← Dashboard</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 3rem">
+      <div class="ballot-header-title">
+        <h1>🗳️ OFFICIAL BALLOT PAPER</h1>
+        <p>
+          Murang'a University of Technology Student Leadership Elections 2026
+        </p>
+      </div>
+
+      <div class="instructions">
+        📌 INSTRUCTIONS: Select ONE candidate per position. Mark your choice
+        clearly. Your vote is secret and recorded on the blockchain.
+      </div>
+
+      <div id="positionsGrid">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem">
+        <a href="dashboard.html" class="btn-back">← Back to Dashboard</a>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/contract.js"></script>
+    <script src="js/voter.js"></script>
+
+    <script>
+      if (!Auth.requireAuth()) window.location.href = "index.html";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        Voter.loadPositions();
+      });
+    </script>
+  </body>
+</html>

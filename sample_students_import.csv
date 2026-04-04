@@ -1,0 +1,49 @@
+reg_number,name,email,school_code,department_name,course,year_of_admission
+MUT/01/2021/0001,James Kamau Mwangi,jkamau@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2021
+MUT/01/2021/0002,Faith Wanjiru Kariuki,fwanjiru@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2021
+MUT/01/2021/0003,Brian Ochieng Otieno,bochieng@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2021
+MUT/01/2021/0004,Mary Akinyi Odhiambo,makinyi@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2021
+MUT/01/2021/0005,David Kipchoge Rotich,dkipchoge@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2021
+MUT/01/2021/0006,Grace Njeri Wambui,gnjeri@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2021
+MUT/01/2021/0007,Peter Mutua Kioko,pmutua@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2021
+MUT/01/2021/0008,Lucy Cherono Sang,lcherono@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2021
+MUT/01/2021/0009,Kevin Maina Githuka,kmaina@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2021
+MUT/01/2021/0010,Sarah Nyambura Kimani,snyambura@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2021
+MUT/02/2021/0001,Daniel Kiplagat Koech,dkiplagat@students.mut.ac.ke,02,Business Administration,Bachelor of Business Administration,2021
+MUT/02/2021/0002,Anne Wangari Mugo,awangari@students.mut.ac.ke,02,Business Administration,Bachelor of Business Administration,2021
+MUT/02/2021/0003,Michael Onyango Omondi,monyango@students.mut.ac.ke,02,Business Administration,Bachelor of Business Administration,2021
+MUT/02/2021/0004,Jane Nyokabi Mwangi,jnyokabi@students.mut.ac.ke,02,Business Administration,Bachelor of Business Administration,2021
+MUT/02/2021/0005,Samuel Kibet Tanui,skibet@students.mut.ac.ke,02,Accounting,Bachelor of Commerce (Accounting),2021
+MUT/02/2021/0006,Elizabeth Wairimu Ndung'u,ewairimu@students.mut.ac.ke,02,Accounting,Bachelor of Commerce (Accounting),2021
+MUT/02/2021/0007,Joseph Owuor Adhiambo,jowuor@students.mut.ac.ke,02,Accounting,Bachelor of Commerce (Accounting),2021
+MUT/02/2021/0008,Caroline Muthoni Njoroge,cmuthoni@students.mut.ac.ke,02,Accounting,Bachelor of Commerce (Accounting),2021
+MUT/03/2021/0001,Robert Kimutai Bett,rkimutai@students.mut.ac.ke,03,Civil Engineering,BSc. Civil Engineering,2021
+MUT/03/2021/0002,Christine Achieng Okoth,cachieng@students.mut.ac.ke,03,Civil Engineering,BSc. Civil Engineering,2021
+MUT/03/2021/0003,Victor Wekesa Wafula,vwekesa@students.mut.ac.ke,03,Civil Engineering,BSc. Civil Engineering,2021
+MUT/03/2021/0004,Nancy Chebet Ruto,nchebet@students.mut.ac.ke,03,Civil Engineering,BSc. Civil Engineering,2021
+MUT/03/2021/0005,Thomas Kamande Muriuki,tkamande@students.mut.ac.ke,03,Electrical Engineering,BSc. Electrical & Electronics Engineering,2021
+MUT/03/2021/0006,Mercy Nafula Wanjala,mnafula@students.mut.ac.ke,03,Electrical Engineering,BSc. Electrical & Electronics Engineering,2021
+MUT/03/2021/0007,Edwin Ndungu Githinji,endungu@students.mut.ac.ke,03,Mechanical Engineering,BSc. Mechanical Engineering,2021
+MUT/03/2021/0008,Angela Wambui Karanja,awambui@students.mut.ac.ke,03,Mechanical Engineering,BSc. Mechanical Engineering,2021
+MUT/04/2021/0001,Francis Musyoka Mutisya,fmusyoka@students.mut.ac.ke,04,Education Science,Bachelor of Education (Science),2021
+MUT/04/2021/0002,Helen Njoki Gathu,hnjoki@students.mut.ac.ke,04,Education Science,Bachelor of Education (Science),2021
+MUT/04/2021/0003,Patrick Makori Ongeri,pmakori@students.mut.ac.ke,04,Education Arts,Bachelor of Education (Arts),2021
+MUT/04/2021/0004,Beatrice Kemunto Nyambati,bkemunto@students.mut.ac.ke,04,Education Arts,Bachelor of Education (Arts),2021
+MUT/01/2022/0001,Alex Johnson,ajohnson@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2022
+MUT/01/2022/0002,Emily Smith,esmith@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2022
+MUT/01/2022/0003,Hassan Abdullahi Mohamed,habdullahi@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2022
+MUT/01/2022/0004,Fatuma Ali Hussein,fali@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2022
+MUT/02/2022/0001,George Mwangi Karanja,gmwangi@students.mut.ac.ke,02,Business Administration,Bachelor of Business Administration,2022
+MUT/02/2022/0002,Lilian Auma Omondi,lauma@students.mut.ac.ke,02,Business Administration,Bachelor of Business Administration,2022
+MUT/02/2022/0003,Andrew Kipkorir Chelimo,akipkorir@students.mut.ac.ke,02,Economics,Bachelor of Economics,2022
+MUT/02/2022/0004,Priscilla Wanjiku Maina,pwanjiku@students.mut.ac.ke,02,Economics,Bachelor of Economics,2022
+MUT/03/2022/0001,Dennis Omondi Ouma,domondi@students.mut.ac.ke,03,Civil Engineering,BSc. Civil Engineering,2022
+MUT/03/2022/0002,Ivy Chelagat Korir,ichelagat@students.mut.ac.ke,03,Civil Engineering,BSc. Civil Engineering,2022
+MUT/03/2022/0003,Martin Gitonga Mureithi,mgitonga@students.mut.ac.ke,03,Electrical Engineering,BSc. Electrical & Electronics Engineering,2022
+MUT/03/2022/0004,Ruth Mumbua Muema,rmumbua@students.mut.ac.ke,03,Electrical Engineering,BSc. Electrical & Electronics Engineering,2022
+MUT/04/2022/0001,Nicholas Barasa Wanyama,nbarasa@students.mut.ac.ke,04,Education Science,Bachelor of Education (Science),2022
+MUT/04/2022/0002,Purity Jepkorir Sang,pjepkorir@students.mut.ac.ke,04,Education Science,Bachelor of Education (Science),2022
+MUT/01/2023/0001,Ian Kariuki Mwangi,ikariuki@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2023
+MUT/01/2023/0002,Rebecca Akinyi Otieno,rakinyi@students.mut.ac.ke,01,Computer Science,BSc. Computer Science,2023
+MUT/01/2023/0003,Chris Williams,cwilliams@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2023
+MUT/01/2023/0004,Diana Wamuyu Kamau,dwamuyu@students.mut.ac.ke,01,Information Technology,BSc. Information Technology,2023

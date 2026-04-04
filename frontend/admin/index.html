@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | MUT E-Voting</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <style>
+      .admin-header {
+        background: var(--mut-green-dark);
+        padding: 1.5rem 0;
+        margin-bottom: 2rem;
+        border-bottom: 3px solid var(--mut-gold);
+      }
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .admin-header h1 {
+        color: white;
+        font-size: 1.5rem;
+        margin: 0;
+      }
+      .admin-header p {
+        color: rgba(255, 255, 255, 0.8);
+        margin: 0.25rem 0 0 0;
+        font-size: 0.875rem;
+      }
+      .btn-outline-light {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+      }
+      .btn-outline-light:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: white;
+      }
+      .admin-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--gray-200);
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        padding: 0.75rem 1.5rem;
+        background: none;
+        border: none;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--gray-600);
+        cursor: pointer;
+        transition: all var(--transition);
+        border-bottom: 2px solid transparent;
+      }
+      .tab-btn:hover {
+        color: var(--mut-green);
+      }
+      .tab-btn.active {
+        color: var(--mut-green);
+        border-bottom-color: var(--mut-green);
+      }
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+        border: 1px solid var(--gray-100);
+        transition: all var(--transition);
+      }
+      .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+      }
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--mut-green);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--gray-500);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+      }
+      .action-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn-success {
+        background: #10b981;
+        color: white;
+      }
+      .btn-success:hover {
+        background: #059669;
+        transform: translateY(-2px);
+      }
+      .status-panel {
+        background: var(--gray-50);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      .status-label {
+        font-weight: 600;
+        color: var(--gray-700);
+      }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+      .status-badge-open {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .status-badge-closed {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .status-dates {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--gray-600);
+      }
+      .timer-display {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--mut-gold-dark);
+        background: var(--gray-900);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        display: inline-block;
+      }
+      .activity-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .activity-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .activity-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-top: 0.5rem;
+      }
+      .activity-content {
+        flex: 1;
+      }
+      .activity-content strong {
+        display: block;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+      }
+      .activity-content small {
+        font-size: 0.625rem;
+        color: var(--gray-400);
+      }
+      .result-section {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--gray-100);
+      }
+      .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--mut-gold);
+      }
+      .result-header h4 {
+        margin: 0;
+        font-size: 1.125rem;
+        color: var(--mut-green);
+      }
+      .result-candidate {
+        margin-bottom: 1rem;
+        padding: 0.75rem;
+        background: var(--gray-50);
+        border-radius: 0.5rem;
+      }
+      .result-candidate-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+      }
+      .result-candidate-name {
+        font-weight: 600;
+        color: var(--gray-700);
+      }
+      .result-bar {
+        height: 8px;
+        background: var(--gray-200);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .result-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.3s;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .table-container {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        padding: 0.75rem 1rem;
+        background: var(--gray-50);
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-bottom: 2px solid var(--gray-200);
+      }
+      td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--gray-100);
+        font-size: 0.875rem;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-header">
+      <div class="container">
+        <div class="header-content">
+          <div>
+            <h1>🗳️ MUT E-Voting | Admin Panel</h1>
+            <p>
+              Election Management System - Murang'a University of Technology
+            </p>
+          </div>
+          <div>
+            <button id="logoutBtn" class="btn btn-outline-light">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="overview">📊 Overview</button>
+        <button class="tab-btn" data-tab="results">🗳️ Results</button>
+        <button class="tab-btn" data-tab="candidates">👥 Candidates</button>
+        <button class="tab-btn" data-tab="controls">⚙️ Controls</button>
+      </div>
+
+      <!-- Overview Tab -->
+      <div id="tab-overview" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value" id="totalVoters">-</div>
+            <div class="stat-label">Registered Voters</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🗳️</div>
+            <div class="stat-value" id="totalVotes">-</div>
+            <div class="stat-label">Total Votes Cast</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value" id="turnoutRate">-</div>
+            <div class="stat-label">Voter Turnout</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏛️</div>
+            <div class="stat-value">7</div>
+            <div class="stat-label">Positions</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Quick Actions</h3>
+          </div>
+          <div class="card-body">
+            <div class="action-buttons">
+              <button id="exportPdfBtn" class="btn btn-primary">
+                📄 Download PDF Report
+              </button>
+              <button id="exportCsvBtn" class="btn btn-secondary">
+                📊 Export CSV
+              </button>
+              <button id="refreshDataBtn" class="btn btn-outline">
+                ⟳ Refresh Data
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Activity</h3>
+          </div>
+          <div class="card-body">
+            <div class="activity-list" id="activityList">
+              <div class="activity-item">
+                <div class="activity-dot" style="background: #1a6b3c"></div>
+                <div class="activity-content">
+                  <strong>System Ready</strong><small>Just now</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Tab -->
+      <div id="tab-results" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Live Election Results</h3>
+            <button id="exportResultsBtn" class="btn btn-sm btn-outline">
+              Export CSV
+            </button>
+          </div>
+          <div class="card-body" id="resultsContainer">
+            <div class="loading"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidates Tab -->
+      <div id="tab-candidates" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Add New Candidate</h3>
+          </div>
+          <div class="card-body">
+            <form id="addCandidateForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Admission Number *</label>
+                  <input
+                    type="text"
+                    id="candReg"
+                    class="form-input"
+                    placeholder="MUT/01/2021/0001"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Full Name *</label>
+                  <input
+                    type="text"
+                    id="candName"
+                    class="form-input"
+                    placeholder="John Kamau Mwangi"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Position</label>
+                  <select id="candPosition" class="form-select">
+                    <option value="1">President</option>
+                    <option value="2">Vice President</option>
+                    <option value="3">Secretary General</option>
+                    <option value="4">Treasurer</option>
+                    <option value="5">Academic Representative</option>
+                    <option value="6">Accommodation & Welfare</option>
+                    <option value="7">Sports & Entertainment</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Party/Team</label>
+                  <select id="candParty" class="form-select">
+                    <option value="UCA">UCA - United Comrades Alliance</option>
+                    <option value="SSF">SSF - Student Solidarity Front</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">School</label>
+                  <input
+                    type="text"
+                    id="candSchool"
+                    class="form-input"
+                    placeholder="School name"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Department</label>
+                  <input
+                    type="text"
+                    id="candDept"
+                    class="form-input"
+                    placeholder="Department name"
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Manifesto</label>
+                <textarea
+                  id="candManifesto"
+                  class="form-textarea"
+                  rows="3"
+                  placeholder="Candidate's manifesto..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Add Candidate
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Current Candidates</h3>
+          </div>
+          <div class="card-body" id="candidatesList">
+            <div class="loading"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Tab -->
+      <div id="tab-controls" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Election Control Panel</h3>
+          </div>
+          <div class="card-body">
+            <div class="status-panel">
+              <div class="status-indicator">
+                <span class="status-label">Current Status:</span>
+                <span
+                  id="electionStatusBadge"
+                  class="status-badge status-badge-closed"
+                  >● Closed</span
+                >
+              </div>
+              <div class="status-indicator">
+                <span class="status-label">Election Timer:</span>
+                <span id="electionTimer" class="timer-display"
+                  >Not started</span
+                >
+              </div>
+              <div class="status-dates" id="electionDates">
+                <div>
+                  <strong>Start Date:</strong>
+                  <span id="electionStartDate">Not started</span>
+                </div>
+                <div>
+                  <strong>End Date:</strong>
+                  <span id="electionEndDate">Not started</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-buttons full-width">
+              <button id="openElectionBtn" class="btn btn-success">
+                🔓 OPEN ELECTION (24 HOURS)
+              </button>
+              <button id="closeElectionBtn" class="btn btn-danger">
+                🔒 CLOSE ELECTION
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/contract.js"></script>
+    <script src="../js/admin.js"></script>
+
+    <script>
+      // Check admin authentication
+      if (!Auth.requireAdmin()) {
+        window.location.href = "../index.html";
+      }
+
+      // Tab switching
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tabId = btn.dataset.tab;
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-content")
+            .forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`tab-${tabId}`).classList.add("active");
+
+          if (tabId === "results") Admin.loadResults();
+          if (tabId === "candidates") Admin.loadCandidates();
+        });
+      });
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", () => {
+        Admin.init();
+      });
+
+      // Export PDF
+      document
+        .getElementById("exportPdfBtn")
+        ?.addEventListener("click", () => Admin.exportPDF());
+      document
+        .getElementById("exportCsvBtn")
+        ?.addEventListener("click", () => Admin.exportCSV());
+      document
+        .getElementById("exportResultsBtn")
+        ?.addEventListener("click", () => Admin.exportCSV());
+
+      // Refresh
+      document
+        .getElementById("refreshDataBtn")
+        ?.addEventListener("click", () => Admin.refreshData());
+
+      // Election controls
+      document
+        .getElementById("openElectionBtn")
+        ?.addEventListener("click", () => Admin.openElection());
+      document
+        .getElementById("closeElectionBtn")
+        ?.addEventListener("click", () => Admin.closeElection());
+
+      // Add candidate form
+      document
+        .getElementById("addCandidateForm")
+        ?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          await Admin.addCandidate();
+        });
+
+      // Logout
+      document
+        .getElementById("logoutBtn")
+        ?.addEventListener("click", () => Auth.logout());
+
+      // Timer interval to refresh election status every minute
+      setInterval(() => {
+        Admin.loadElectionStatus();
+      }, 60000);
+    </script>
+  </body>
+</html>

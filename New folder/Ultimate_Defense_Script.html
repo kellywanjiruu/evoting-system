@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUT E-Voting: The Ultimate Presentation Script</title>
+    <style>
+        :root {
+            --primary: #0d4a2c;
+            --secondary: #ffc72c;
+            --accent: #e0f2fe;
+            --text: #1f2937;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #fff;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .section {
+            background: var(--accent);
+            border-left: 6px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        .action-step {
+            background: #fdf2f8;
+            border-left: 6px solid #db2777;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-weight: bold;
+            color: #831843;
+        }
+        .speech {
+            font-style: italic;
+            color: #0c4a6e;
+            font-size: 1.1rem;
+            display: block;
+            margin-top: 0.5rem;
+        }
+        .qa {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+        .question { font-weight: bold; color: var(--primary); }
+        .answer { margin-top: 0.5rem; }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .data-table th { background: var(--primary); color: #fff; }
+        .meta-warning {
+            background: #fff7ed;
+            border: 2px dashed #ea580c;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 MUT E-Voting System Defense Guide</h1>
+        <p>A Professional Word-for-Word Walkthrough for Kelly Wanjiru Muthoni</p>
+    </div>
+
+    <!-- STARTUP REMINDER -->
+    <div class="action-step">
+        🚀 BEFORE YOU START:
+        1. Open 3 Terminals. 
+        2. Terminal 1 (blockchain): npx hardhat node
+        3. Terminal 2 (backend): node seed-candidates.js -> then -> npm run dev
+        4. Terminal 3 (frontend): npx http-server
+    </div>
+
+    <!-- PHASE 1: INTRODUCTION -->
+    <div class="section">
+        <h3>1. Introduction & Technologies</h3>
+        <span class="speech">
+            "Good morning panel. My name is Kelly Wanjiru Muthoni, and today I am presenting my research project: A Decentralized Blockchain-Based E-Voting System for Murang'a University. 
+            The goal of this system is to ensure absolute transparency and security in student elections."
+        </span>
+        <div class="qa">
+            <span class="question">What technologies did you use?</span>
+            <div class="answer">
+                "I used a <strong>Hybrid Architecture</strong>:<br>
+                - <strong>Frontend:</strong> HTML5, CSS3, and Vanilla JavaScript for a fast, responsive user interface.<br>
+                - <strong>Backend:</strong> Node.js and Express.js to handle business logic and API requests.<br>
+                - <strong>Database:</strong> PostgreSQL for efficient off-chain storage of student profiles.<br>
+                - <strong>Blockchain:</strong> Solidity for Smart Contracts, deployed on a local Ethereum network using Hardhat.<br>
+                - <strong>Identity:</strong> MetaMask as the digital wallet provider for secure vote signing."
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 2: DATABASE -->
+    <div class="section">
+        <h3>2. Database Design & Normalization</h3>
+        <span class="speech">
+            "If we look at the core of the system, data integrity is maintained through a highly normalized PostgreSQL database. I have ensured <strong>3rd Normal Form (3NF)</strong> to eliminate redundancy."
+        </span>
+        <div class="qa">
+            <span class="question">Can you explain your normalization?</span>
+            <div class="answer">
+                "Instead of storing school and department names as strings in every user record, I created separate <code>schools</code> and <code>departments</code> tables. The <code>users</code> table uses Foreign Keys (UUIDs) to link to these. Similarly, votes are linked to candidates and positions using relational IDs. This ensures that if a school name changes, we update it in one place, and it reflects everywhere without data corruption."
+            </div>
+        </div>
+        <div class="qa">
+            <span class="question">Show me the database.</span>
+            <div class="answer">
+                "To manage the database, I use <strong>pgAdmin 4</strong>. (Action: If asked, open pgAdmin, expand Servers -> PostgreSQL -> Databases -> evoting1_db -> Schemas -> Tables. Show the 'users' and 'candidates' tables)."
+            </div>
+        </div>
+    </div>
+
+    <!-- PHASE 3: ADMIN CONTROLS -->
+    <div class="section">
+        <h3>3. Admin: Election Controls & Master File Manipulation</h3>
+        <div class="action-step">ACTION: Log in as ADMIN001 / admin123. Go to Dashboard -> Controls.</div>
+        <span class="speech">
+            "The Admin has full control over the election lifecycle. Here in the Controls section, I can 'Open' the election. When I do this, the system automatically sets a 24-hour voting window. The backend logic check current vs end dates; if the admin leaves it or time expires, the system automatically marks the election as closed, preventing further votes on both the database and the blockchain."
+        </span>
+        <div class="action-step">ACTION: Go to Candidates Page. Choose a candidate to DELETE. (e.g., Delete Candidate with name 'Robert Kimutai Bett').</div>
+        <span class="speech">
+            "I can also manipulate the candidate master list. I'm removing this candidate now. Notice they vanish from both the list and the public voting page instantly."
+        </span>
+        <div class="action-step">ACTION: Now ADD a candidate back to demonstrate validation.</div>
+        <table class="data-table">
+            <tr><th>Field</th><th>Value to Type</th></tr>
+            <tr><td>Name</td><td>Peter Mutua Kioko</td></tr>
+            <tr><td>Reg No</td><td>MUT/01/2021/0007</td></tr>
+            <tr><td>Position</td><td>President</td></tr>
+            <tr><td>Manifesto</td><td>Leading MUT towards a digital future.</td></tr>
+        </table>
+        <span class="speech">
+            "When I add Peter, the system validates that he is a registered student first. Then, it uses the Admin's private key to register him on the Ethereum Smart Contract so he can receive blockchain votes."
+        </span>
+    </div>
+
+    <!-- PHASE 4: VOTER DEMO -->
+    <div class="section">
+        <h3>4. Voter: Activation & Blockchain Transaction</h3>
+        <div class="action-step">ACTION: Logout Admin. Go to Login -> Activate Account.</div>
+        <table class="data-table">
+            <tr><th>Admission</th><th>Name</th><th>Demo Password</th></tr>
+            <tr><td>MUT/01/2021/0005</td><td>David Kipchoge Rotich</td><td>voter123</td></tr>
+        </table>
+        <span class="speech">
+            "Now I will demonstrate voter activation. David is a student from our CSV master file. He sets his password, which is then hashed using <strong>bcrypt</strong> for security. Once activated, he can log in to his secure dashboard."
+        </span>
+        
+        <div class="meta-warning">
+            <strong>⚠️ THE METAMASK PART (IMPORTANT):</strong><br>
+            If the lecturer asks why there is no popup yet: <br>
+            <em>"I have already connected this particular student's wallet to the site. However, for a new student, they would click 'Connect Wallet' and a MetaMask popup would appear asking for permission. Because I'm using local Hardhat accounts, I have pre-imported these into MetaMask to save time."</em>
+        </div>
+
+        <div class="action-step">ACTION: Vote for a candidate. When MetaMask pops up:</div>
+        <span class="speech">
+            "When I click vote, MetaMask interrupts to ask for a <strong>Digital Signature</strong>. This is the crucial part. The transaction hash you see is a unique cryptographic proof. I am essentially signing a 'Smart Contract transaction' that sends my vote to the immutable ledger. Once confirmed, this cannot be reversed by any administrator."
+        </span>
+    </div>
+
+    <!-- PHASE 5: REPORTS -->
+    <div class="section">
+        <h3>5. Reports & Uniqueness</h3>
+        <div class="action-step">ACTION: Go to Results Page. Show PDF and CSV export.</div>
+        <span class="speech">
+            "Finally, transparency is key. I've implemented dynamic reporting. 
+            - <strong>PDF Export:</strong> Provides a formal, non-editable summary for the student council.
+            - <strong>CSV Export:</strong> Allows for raw data analysis in tools like Excel.
+            The uniqueness here is that the results shown are cross-verified by the blockchain ledger, making this election the most secure in MUT history."
+        </span>
+    </div>
+
+    <div class="action-step header">
+        DONE! End with: "I'm now open to any further questions from the panel."
+    </div>
+</body>
+</html>

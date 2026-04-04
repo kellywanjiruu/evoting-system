@@ -1,0 +1,677 @@
+/* ============================================
+   MUT E-VOTING SYSTEM - PROFESSIONAL BALLOT PAPER DESIGN
+   Colors: MUT Green (#1a6b3c) | Gold (#ffc72c)
+   ============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --mut-green: #1a6b3c;
+  --mut-green-dark: #0d4a2c;
+  --mut-green-light: #2d8f54;
+  --mut-gold: #ffc72c;
+  --mut-gold-dark: #e6b800;
+  --mut-gold-light: #ffd966;
+  --gray-50: #fafaf9;
+  --gray-100: #f5f5f4;
+  --gray-200: #e7e5e4;
+  --gray-300: #d6d3d1;
+  --gray-400: #a8a29e;
+  --gray-500: #78716c;
+  --gray-600: #57534e;
+  --gray-700: #44403c;
+  --gray-800: #292524;
+  --gray-900: #1c1917;
+  --success: #10b981;
+  --error: #ef4444;
+  --warning: #f59e0b;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --transition: 0.2s ease;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #f5f5f4 0%, #e7e5e4 100%);
+  color: var(--gray-800);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--gray-900);
+}
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+p {
+  color: var(--gray-600);
+  margin-bottom: 1rem;
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--mut-green) 0%,
+    var(--mut-green-light) 100%
+  );
+  color: white;
+  box-shadow: var(--shadow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid var(--gray-200);
+  color: var(--gray-700);
+}
+.btn-secondary:hover {
+  background: var(--gray-50);
+  border-color: var(--mut-green-light);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--mut-green);
+  color: var(--mut-green);
+}
+.btn-outline:hover {
+  background: var(--mut-green);
+  color: white;
+}
+
+.btn-danger {
+  background: var(--error);
+  color: white;
+}
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+.btn-success:hover {
+  background: #059669;
+}
+
+.btn-block {
+  width: 100%;
+}
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gray-100);
+}
+.card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.card-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Forms - Styled with Gold Accents */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  border: 2px solid var(--gray-200);
+  border-radius: 0.75rem;
+  transition: all var(--transition);
+  background: white;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--mut-gold);
+  box-shadow: 0 0 0 3px rgba(255, 199, 44, 0.2);
+}
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Ballot Paper Design */
+.ballot-paper {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+
+.ballot-section {
+  border-bottom: 1px solid var(--gray-200);
+  padding: 1.5rem;
+  background: white;
+  transition: background 0.2s;
+}
+.ballot-section:last-child {
+  border-bottom: none;
+}
+.ballot-section:hover {
+  background: var(--gray-50);
+}
+
+.ballot-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--gray-200);
+}
+.ballot-position {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--gray-900);
+  text-transform: uppercase;
+}
+.ballot-description {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-top: 0.25rem;
+}
+
+.ballot-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ballot-candidate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--gray-50);
+  border-radius: 0.75rem;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+}
+.ballot-candidate:hover {
+  background: white;
+  border-color: var(--mut-gold);
+  box-shadow: var(--shadow);
+}
+
+.ballot-candidate-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.ballot-candidate-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--mut-green);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.ballot-candidate-name {
+  font-weight: 600;
+  color: var(--gray-800);
+}
+.ballot-candidate-party {
+  padding: 0.25rem 0.75rem;
+  background: var(--mut-green);
+  color: white;
+  border-radius: 2rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.btn-vote {
+  padding: 0.5rem 1.25rem;
+  background: var(--mut-gold);
+  color: var(--gray-900);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  transition: all var(--transition);
+}
+.btn-vote:hover {
+  background: var(--mut-gold-dark);
+  transform: translateX(4px);
+}
+
+/* Candidate Cards */
+.candidates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.5rem;
+}
+@media (min-width: 1200px) {
+  .candidates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.candidate-card {
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  border: 1px solid var(--gray-100);
+}
+.candidate-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.candidate-header {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+}
+.candidate-avatar {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.candidate-header-info {
+  flex: 1;
+}
+.candidate-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.candidate-reg {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-bottom: 0.25rem;
+}
+.candidate-party {
+  font-size: 0.6875rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.candidate-body {
+  padding: 1.5rem;
+}
+.candidate-details {
+  margin-bottom: 1rem;
+}
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 0.8125rem;
+}
+.detail-label {
+  font-weight: 600;
+  color: var(--gray-500);
+}
+.detail-value {
+  color: var(--gray-700);
+  text-align: right;
+}
+
+.manifesto {
+  background: var(--gray-50);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--mut-gold);
+}
+.manifesto-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mut-gold);
+  margin-bottom: 0.5rem;
+}
+.manifesto-text {
+  font-size: 0.8125rem;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.btn-vote-large,
+.btn-vote-candidate {
+  display: block;
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--mut-gold);
+  color: var(--gray-900);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: all var(--transition);
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.btn-vote-large:hover,
+.btn-vote-candidate:hover {
+  background: var(--mut-gold-dark);
+  transform: translateY(-2px);
+}
+
+.btn-back {
+  color: var(--gray-500);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color var(--transition);
+}
+.btn-back:hover {
+  color: var(--mut-green);
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+  border: 1px solid var(--gray-100);
+  transition: all var(--transition);
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--mut-green);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* Progress Bar */
+.progress-container {
+  margin-bottom: 1.5rem;
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.progress-bar {
+  height: 10px;
+  background: var(--gray-200);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mut-green) 0%, var(--mut-gold) 100%);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* Alert */
+.alert {
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid;
+  font-size: 0.875rem;
+}
+.alert-success {
+  background: #ecfdf5;
+  border-left-color: var(--success);
+  color: #065f46;
+}
+.alert-error {
+  background: #fef2f2;
+  border-left-color: var(--error);
+  color: #991b1b;
+}
+.alert-warning {
+  background: #fffbeb;
+  border-left-color: var(--warning);
+  color: #92400e;
+}
+.alert-info {
+  background: #eff6ff;
+  border-left-color: #3b82f6;
+  color: #1e40af;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+.badge-success {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.badge-warning {
+  background: #fffbeb;
+  color: #92400e;
+}
+.badge-error {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: white;
+  max-width: 480px;
+  width: 90%;
+  border-radius: 1rem;
+  padding: 2rem;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--mut-green);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Utilities */
+.hidden {
+  display: none !important;
+}
+.text-center {
+  text-align: center;
+}
+.mt-1 {
+  margin-top: 0.5rem;
+}
+.mt-2 {
+  margin-top: 1rem;
+}
+.mb-1 {
+  margin-bottom: 0.5rem;
+}
+.mb-2 {
+  margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .ballot-section {
+    padding: 1rem;
+  }
+  .ballot-candidate {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .ballot-candidate-info {
+    justify-content: center;
+  }
+  .candidates-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

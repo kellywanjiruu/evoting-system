@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Election Results | MUT E-Voting Admin</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      body { background: #f5f5f4; }
+      .admin-header {
+        background: #0d4a2c;
+        padding: 1.5rem 0;
+        margin-bottom: 2rem;
+        border-bottom: 3px solid #ffc72c;
+      }
+      .result-section {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        border: 1px solid #e7e5e4;
+      }
+      .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #ffc72c;
+      }
+      .result-header h3 { margin: 0; color: #1a6b3c; }
+      .result-candidate {
+        margin-bottom: 1rem;
+        padding: 0.75rem;
+        background: #f5f5f4;
+        border-radius: 0.5rem;
+      }
+      .result-candidate-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+      }
+      .result-bar {
+        height: 10px;
+        background: #e7e5e4;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .result-bar-fill {
+        height: 100%;
+        background: #1a6b3c;
+        border-radius: 999px;
+        transition: width 0.5s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-header">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <h1 style="color:white;margin:0;font-size:1.5rem;">🗳️ Election Results</h1>
+            <p style="color:rgba(255,255,255,0.8);margin:0.25rem 0 0;">MUT Student Leadership Elections</p>
+          </div>
+          <div style="display:flex;gap:1rem;">
+            <button id="exportPdfBtn" class="btn btn-primary">📄 Export PDF</button>
+            <button id="exportCsvBtn" class="btn btn-primary" style="background:#ffc72c;color:#0d4a2c;border:none;margin-left:0.5rem;">📊 Export CSV</button>
+            <a href="index.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:white;">← Back to Admin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="resultsContainer">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+      if (!Auth.requireAdmin()) {
+        window.location.href = "../index.html";
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        Admin.loadResults();
+      });
+
+      document.getElementById("exportPdfBtn")?.addEventListener("click", () => Admin.exportPDF());
+      document.getElementById("exportCsvBtn")?.addEventListener("click", () => Admin.exportCSV());
+    </script>
+  </body>
+</html>
