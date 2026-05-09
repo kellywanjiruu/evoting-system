@@ -1,0 +1,58 @@
+[
+  {
+    "positionId": 1,
+    "regNumber": "MUT/01/2021/0001"
+  },
+  {
+    "positionId": 1,
+    "regNumber": "MUT/02/2021/0001"
+  },
+  {
+    "positionId": 2,
+    "regNumber": "MUT/03/2021/0001"
+  },
+  {
+    "positionId": 2,
+    "regNumber": "MUT/04/2021/0001"
+  },
+  {
+    "positionId": 3,
+    "regNumber": "MUT/01/2021/0002"
+  },
+  {
+    "positionId": 3,
+    "regNumber": "MUT/03/2021/0002"
+  },
+  {
+    "positionId": 4,
+    "regNumber": "MUT/02/2021/0002"
+  },
+  {
+    "positionId": 4,
+    "regNumber": "MUT/04/2021/0002"
+  },
+  {
+    "positionId": 5,
+    "regNumber": "MUT/01/2021/0003"
+  },
+  {
+    "positionId": 5,
+    "regNumber": "MUT/04/2021/0003"
+  },
+  {
+    "positionId": 6,
+    "regNumber": "MUT/02/2021/0003"
+  },
+  {
+    "positionId": 6,
+    "regNumber": "MUT/03/2021/0003"
+  },
+  {
+    "positionId": 7,
+    "regNumber": "MUT/01/2021/0004"
+  },
+  {
+    "positionId": 7,
+    "regNumber": "MUT/02/2021/0004"
+  }
+]

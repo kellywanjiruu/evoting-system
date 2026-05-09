@@ -36,7 +36,7 @@ async function main() {
   const configPath = path.join(__dirname, "../..", "frontend", "js", "config.js");
   if (fs.existsSync(configPath)) {
       let cfgRaw = fs.readFileSync(configPath, "utf8");
-      cfgRaw = cfgRaw.replace(/contractAddress:\s*["'][^"']+["']/i, `contractAddress: "${contractAddress}"`);
+      cfgRaw = cfgRaw.replace(/contractAddress:\s*(?:isLocal\s*\?\s*)?["'][^"']+["']/i, `contractAddress: isLocal ? "${contractAddress}"`);
       fs.writeFileSync(configPath, cfgRaw);
       console.log("✅ Updated frontend/js/config.js file.");
   }

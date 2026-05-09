@@ -4,6 +4,7 @@ services:
     name: evoting-backend-kellywanjiruu
     env: node
     plan: free # Use free tier
+    rootDir: backend
     buildCommand: npm install
     startCommand: npm start
     envVars:
