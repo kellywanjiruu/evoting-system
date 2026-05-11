@@ -8,8 +8,8 @@ const CONFIG = {
   },
   blockchain: {
     // These should stay local if testing locally, or change to Sepolia/Holesky for live
-    contractAddress: isLocal ? "0x36C02dA8a0983159322a80FFE9F24b1acfF8B570" : "YOUR_SEPOLIA_CONTRACT_ADDRESS",
-    rpcUrl: isLocal ? "http://127.0.0.1:8545" : "https://eth-sepolia.g.alchemy.com/v2/YOUR_ALCHEMY_KEY",
+    contractAddress: isLocal ? "0x36C02dA8a0983159322a80FFE9F24b1acfF8B570" : "0x11a7a79e7809a8b5a2774895ec1497ff3deb806a",
+    rpcUrl: isLocal ? "http://127.0.0.1:8545" : "https://eth-sepolia.g.alchemy.com/v2/rmbBpsia5jukVbVF7yywT",
     chainId: isLocal ? 1337 : 11155111,
   },
   storage: {

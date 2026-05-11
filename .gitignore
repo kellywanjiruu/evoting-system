@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+.env.production
+*.log
+.DS_Store
+blockchain/artifacts/
+blockchain/cache/
+blockchain/deployments/
+frontend/js/config.js.bak

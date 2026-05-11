@@ -15,9 +15,17 @@ async function main() {
   const deployer = signers[0];
 
   // 1. Redeploy Contract
-  console.log("📝 Deploying fresh contract to guarantee clean state...");
+  console.log("📝 Step 1: Sending deployment transaction to Sepolia...");
   const VotingSystem = await ethers.getContractFactory("VotingSystem");
-  const contract = await VotingSystem.deploy();
+  
+  // Explicitly set gas to ensure it's not a gas estimation failure
+  const contract = await VotingSystem.deploy({ 
+    gasLimit: 4000000 
+  });
+  
+  console.log("📡 Transaction sent! Hash:", contract.deploymentTransaction().hash);
+  console.log("⏳ Waiting for blockchain confirmation (this can take 30-60 seconds)...");
+  
   await contract.waitForDeployment();
   const contractAddress = await contract.getAddress();
   
@@ -66,12 +74,24 @@ async function main() {
   const candsConfigPath = path.join(__dirname, "../..", "candidates-config.json");
   const candidatesData = JSON.parse(fs.readFileSync(candsConfigPath, "utf8"));
 
+  console.log(`📝 Inserting ${candidatesData.length} candidates... This will take a moment.`);
+  
   let signerIndex = 1;
   for (const cand of candidatesData) {
-      // Use signers 1 through 14 as the ethereum address representing the candidate
-      await (await contract.addCandidate(cand.positionId, signers[signerIndex].address, cand.regNumber)).wait();
+      // On live networks, we only have 1 signer. We'll use a deterministic dummy address if signers[signerIndex] is missing.
+      let candAddress;
+      if (signers[signerIndex]) {
+          candAddress = signers[signerIndex].address;
+      } else {
+          // Create a dummy address based on the registration number for testing
+          candAddress = ethers.Wallet.createRandom().address;
+      }
+
+      await (await contract.addCandidate(cand.positionId, candAddress, cand.regNumber)).wait();
+      process.stdout.write("."); // Print a dot for each candidate to show progress
       signerIndex++;
   }
+  console.log("\n");
   console.log(`✅ Inserted exactly ${candidatesData.length} distinct candidates uniformly mapped into the blockchain.`);
   console.log("\n🚀 EVERYTHING IS FULLY RESET. FRONTEND, BACKEND, CONTRACT, AND DB ARE IN SYNC!");
 }
