@@ -35,9 +35,9 @@ If you are using this code for educational projects or inspiration:
 
 ---
 
-## 🚀 Live Demo (Once Deployed)
-- **Frontend**: `https://kellywanjiruu.github.io/evoting-system/frontend/`
-- **Backend**: `https://evoting-backend-kelly.onrender.com`
+## 🚀 Live Demo
+- **Frontend**: `https://evoting-system-six.vercel.app/`
+- **Backend**: `https://evoting-backend-kellywanjiruu.onrender.com`
 
 ---
 
